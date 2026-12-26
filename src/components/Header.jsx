@@ -24,7 +24,7 @@ export default function Header({ onOpenQuote }) {
 
   return (
     <header className="sticky top-0 z-40 bg-navy text-white shadow-card">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-4 lg:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-3">
           <img src="/logo.png" alt="El-Heba" className="h-12 w-auto" />
         </Link>
@@ -81,6 +81,42 @@ export default function Header({ onOpenQuote }) {
           </button>
         </div>
 
+        {/* Mobile: key actions live in the header bar itself, not inside the menu */}
+        <div className="flex items-center gap-1.5 lg:hidden">
+          <button
+            onClick={toggleLang}
+            className="flex h-9 items-center gap-1 rounded-full border border-white/25 px-2.5 text-xs font-bold text-white"
+            aria-label="Switch language"
+          >
+            <Globe size={14} />
+            {lang === 'ar' ? 'EN' : 'عربي'}
+          </button>
+          <a
+            href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t('header.whatsapp')}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-leaf text-white"
+          >
+            <MessageCircle size={16} />
+          </a>
+          <a
+            href={catalogUrl}
+            download
+            aria-label={t('header.catalog')}
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-white"
+          >
+            <FileDown size={16} />
+          </a>
+          <button
+            onClick={onOpenQuote}
+            aria-label={t('header.quote')}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-ocean text-white"
+          >
+            <Send size={16} />
+          </button>
+        </div>
+
         <button
           className="text-white lg:hidden"
           onClick={() => setOpen((o) => !o)}
@@ -104,42 +140,6 @@ export default function Header({ onOpenQuote }) {
               </NavLink>
             ))}
           </nav>
-          <div className="mt-4 flex flex-col gap-2">
-            <button
-              onClick={toggleLang}
-              className="flex items-center justify-center gap-1.5 rounded-full border border-white/20 px-3 py-2 text-sm font-semibold text-white/90"
-            >
-              <Globe size={16} />
-              {lang === 'ar' ? 'English' : 'العربية'}
-            </button>
-            <a
-              href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-center gap-1.5 rounded-full bg-leaf px-3 py-2 text-sm font-semibold text-white"
-            >
-              <MessageCircle size={16} />
-              {t('header.whatsapp')}
-            </a>
-            <a
-              href={catalogUrl}
-              download
-              className="flex items-center justify-center gap-1.5 rounded-full border border-white/20 px-3 py-2 text-sm font-semibold text-white/90"
-            >
-              <FileDown size={16} />
-              {t('header.catalog')}
-            </a>
-            <button
-              onClick={() => {
-                setOpen(false);
-                onOpenQuote();
-              }}
-              className="flex items-center justify-center gap-1.5 rounded-full bg-ocean px-4 py-2 text-sm font-bold text-white"
-            >
-              <Send size={16} />
-              {t('header.quote')}
-            </button>
-          </div>
         </div>
       )}
     </header>
