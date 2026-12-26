@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-soft text-navy-900 font-sans antialiased;
+}
+
+/* Horizontal scroll-snap rows for product carousels */
+.snap-row {
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-row > * {
+  scroll-snap-align: start;
+}
+.snap-row::-webkit-scrollbar {
+  height: 6px;
+}
+.snap-row::-webkit-scrollbar-thumb {
+  background-color: #c9d4e4;
+  border-radius: 999px;
+}
+
+[dir='rtl'] .flip-rtl {
+  transform: scaleX(-1);
+}
+
+:focus-visible {
+  outline: 2px solid #0081a7;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
